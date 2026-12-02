@@ -41,7 +41,7 @@ html, body {
 /* Foto do Topo */
 .top-photo-wrapper {
   width: 100%;
-  height: 100%;
+  height: 320px;
   position: relative;
   overflow: hidden;
 }
@@ -50,6 +50,8 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center; /* Mude para "top" se cortar o topo de rostos/cabeças */
+  display: block;
 }
 
 .top-photo-wrapper::after {
@@ -58,8 +60,9 @@ html, body {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(to bottom, rgba(250,248,245,0) 0%, var(--bg-color) 100%);
+  height: 35%; /* Degradê apenas na base da foto */
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-color) 100%);
+  pointer-events: none;
 }
 
 /* Conteúdo Central */
@@ -290,14 +293,17 @@ html, body {
 
 .bottom-photo-wrapper {
   width: 100%;
-  height: 100%;
+  height: 280px; /* Ajuste conforme a foto final */
   position: relative;
+  overflow: hidden;
 }
 
 .bottom-photo-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .bottom-photo-wrapper::before {
@@ -306,8 +312,10 @@ html, body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  background: linear-gradient(to top, rgba(250,248,245,0) 0%, var(--bg-color) 100%);
+  height: 35%; /* Degradê apenas no topo da foto final */
+  background: linear-gradient(to top, rgba(255, 255, 255, 0) 0%, var(--bg-color) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .waiting-text {
@@ -427,9 +435,12 @@ html, body {
     box-shadow: none;
   }
 
-  .top-photo-wrapper,
+  .top-photo-wrapper {
+    height: 280px;
+  }
+
   .bottom-photo-wrapper {
-    height: 50vh;
+    height: 240px;
   }
 }
 
